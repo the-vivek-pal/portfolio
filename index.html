@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     VIVEK - THE SERIES | Single-file portfolio
+     Koi external file / CDN / library nahi hai.
+     Sublime Text me pura code paste karo, index.html naam se
+     save karo, phir browser me open karo.
+
+     PERSONAL INFO EDIT KARNE KE LIYE Sublime me Ctrl+F dabao
+     aur "YOUR" search karo. Saari personal jagah mil jayengi.
+     ============================================================ -->
+<title>VIVEK PAL — The Series | Portfolio</title>
+<meta name="description" content="Portfolio of VIVEK PAL — Web Developer, Digital Marketer and Operations Professional.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0b10; --bg2:#14141c; --card:#1b1b26; --card2:#22222f;
+    --red:#e50914; --red2:#ff2e3a; --text:#f5f5f7; --muted:#b8b8c4;
+    --gold:#f5c518; --green:#46d369; --radius:14px;
+    --shadow:0 18px 45px rgba(0,0,0,.55);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  img{max-width:100%}
+  ::selection{background:var(--red);color:#fff}
+  ::-webkit-scrollbar{width:10px;height:8px}
+  ::-webkit-scrollbar-track{background:#111}
+  ::-webkit-scrollbar-thumb{background:#3a3a48;border-radius:20px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+  /* ---------- Opening sequence ---------- */
+  #opening{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at center,#1c0508 0%,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s}
+  #opening.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .opening-small{letter-spacing:6px;color:var(--muted);font-size:13px;text-transform:uppercase;animation:fadeUp 1s ease both}
+  .opening-logo{font-size:clamp(52px,12vw,130px);font-weight:900;letter-spacing:4px;color:var(--red);line-height:1;margin:14px 0 4px;text-shadow:0 0 45px rgba(229,9,20,.65);animation:zoomIn 1.2s ease both}
+  .opening-series{font-size:clamp(18px,4vw,34px);letter-spacing:14px;font-weight:700;animation:fadeUp 1s .3s ease both}
+  .opening-tag{color:var(--muted);margin:18px 0 30px;animation:fadeUp 1s .5s ease both}
+  @keyframes zoomIn{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes fadeUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:8px;padding:13px 28px;font-size:16px;font-weight:700;transition:.25s}
+  .btn-play{background:#fff;color:#000}
+  .btn-play:hover{background:rgba(255,255,255,.78);transform:scale(1.04)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red2);transform:scale(1.04)}
+  .btn-ghost{background:rgba(109,109,110,.45);color:#fff}
+  .btn-ghost:hover{background:rgba(109,109,110,.7);transform:scale(1.04)}
+  .btn-outline{background:transparent;color:var(--muted);border:1px solid #555}
+  .btn-outline:hover{color:#fff;border-color:#fff}
+
+  /* ---------- Who's watching ---------- */
+  #profiles{position:fixed;inset:0;z-index:190;background:#0b0b10;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  #profiles.show{display:flex}
+  #profiles h2{font-size:clamp(30px,6vw,52px);font-weight:500;margin-bottom:36px}
+  .profile-row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+  .profile{background:none;border:none;color:var(--muted);text-align:center;transition:.25s}
+  .profile .avatar{width:130px;height:130px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:56px;margin:0 auto 12px;border:3px solid transparent;transition:.25s}
+  .profile:hover{color:#fff;transform:translateY(-6px)}
+  .profile:hover .avatar{border-color:#fff}
+  .p1{background:linear-gradient(135deg,#e50914,#7a0208)}
+  .p2{background:linear-gradient(135deg,#2563eb,#0b2a6b)}
+  .p3{background:linear-gradient(135deg,#f5c518,#8a6d00)}
+  .profile span{font-size:18px}
+  .profile small{display:block;font-size:13px;margin-top:2px}
+
+  /* ---------- Navbar ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:34px;padding:16px 4%;background:linear-gradient(180deg,rgba(0,0,0,.88),transparent);transition:.35s}
+  nav.solid{background:rgba(11,11,16,.96);box-shadow:0 4px 24px rgba(0,0,0,.5)}
+  nav.hidden-nav{transform:translateY(-110%)}
+  .logo{font-size:28px;font-weight:900;color:var(--red);letter-spacing:2px;white-space:nowrap}
+  .logo small{color:#fff;font-size:11px;letter-spacing:4px;display:block;line-height:1}
+  .nav-links{display:flex;gap:24px;list-style:none;margin-left:auto}
+  .nav-links a{font-size:15px;color:#e5e5e5;transition:.2s}
+  .nav-links a:hover{color:#b3b3b3}
+  #profileBadge{display:none;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap}
+  #menuBtn{display:none;background:none;border:none;color:#fff;font-size:28px;margin-left:auto}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 4% 90px;overflow:hidden;background:radial-gradient(900px 500px at 85% 20%,rgba(229,9,20,.34),transparent 60%),radial-gradient(700px 500px at 8% 90%,rgba(37,99,235,.24),transparent 60%),linear-gradient(180deg,#17121a,#0b0b10)}
+  #particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center;width:100%;max-width:1280px;margin:0 auto}
+  .series-label{letter-spacing:5px;font-size:13px;color:#fff;text-transform:uppercase}
+  .series-label b{color:var(--red);font-size:20px;letter-spacing:0}
+  h1{font-size:clamp(44px,8vw,92px);line-height:1.02;font-weight:900;margin:14px 0 8px;text-transform:uppercase}
+  h1 .red{color:var(--red)}
+  .hero-role{font-size:clamp(19px,3vw,27px);font-weight:700;color:#fff}
+  .hero-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0;color:var(--muted);font-size:15px}
+  .match{color:var(--green);font-weight:700}
+  .tag-box{border:1px solid #777;padding:1px 8px;font-size:13px;border-radius:3px}
+  .hero-desc{max-width:640px;color:#e8e8ee;font-size:17px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:20px;font-size:13px;backdrop-filter:blur(4px);animation:floaty 4s ease-in-out infinite}
+  .chip:nth-child(2n){animation-delay:.8s}.chip:nth-child(3n){animation-delay:1.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .hero-photo{position:relative;text-align:center}
+  .photo-frame{width:min(340px,80vw);aspect-ratio:4/5;margin:0 auto;border-radius:18px;background:linear-gradient(160deg,#2b2b3a,#14141c 60%),radial-gradient(circle at 50% 30%,rgba(229,9,20,.5),transparent 60%);border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transform:rotate(2deg);transition:.4s}
+  .photo-frame:hover{transform:rotate(0) scale(1.02)}
+  /* Apni photo lagani ho to upar wale .photo-frame div ke andar
+     <img src="your-photo.jpg"> laga dena, ya initial letter badal dena. */
+  .photo-initial{font-size:130px;font-weight:900;color:var(--red);line-height:1;text-shadow:0 0 40px rgba(229,9,20,.6)}
+  .photo-frame p{color:var(--muted);font-size:14px;padding:0 22px}
+  .photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+
+  /* ---------- Sections ---------- */
+  section{padding:74px 4%;max-width:1360px;margin:0 auto}
+  .sec-head{margin-bottom:30px}
+  .sec-kicker{color:var(--red);letter-spacing:4px;font-size:12px;font-weight:700;text-transform:uppercase}
+  .sec-title{font-size:clamp(28px,4.5vw,42px);font-weight:800;margin-top:4px}
+  .sec-sub{color:var(--muted);max-width:720px;margin-top:6px}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Continue watching */
+  .rail{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 20px;scroll-snap-type:x mandatory}
+  .rail::-webkit-scrollbar{height:6px}
+  .watch-card{min-width:285px;max-width:285px;background:var(--card);border-radius:var(--radius);overflow:hidden;scroll-snap-align:start;transition:.3s;border:1px solid rgba(255,255,255,.06)}
+  .watch-card:hover{transform:scale(1.045) translateY(-4px);box-shadow:var(--shadow);z-index:2}
+  .watch-thumb{height:145px;display:flex;align-items:flex-end;padding:16px;font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.15}
+  .t-red{background:linear-gradient(135deg,#e50914,#4d0105)}
+  .t-blue{background:linear-gradient(135deg,#2563eb,#081c4d)}
+  .t-gold{background:linear-gradient(135deg,#b8860b,#3d2c00)}
+  .t-purple{background:linear-gradient(135deg,#7c3aed,#2a0a5e)}
+  .t-green{background:linear-gradient(135deg,#059669,#022c22)}
+  .t-pink{background:linear-gradient(135deg,#db2777,#4a0422)}
+  .watch-body{padding:16px}
+  .watch-body p{color:var(--muted);font-size:14px;min-height:42px}
+  .progress{height:5px;background:#3a3a48;border-radius:10px;margin-top:14px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--red);border-radius:10px;transition:width .6s ease}
+  .watch-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+  .about-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:32px}
+  .about-card p{color:#e2e2ea;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:24px;text-align:center;transition:.3s}
+  .stat:hover{transform:translateY(-5px);border-color:var(--red)}
+  .stat b{font-size:38px;color:var(--red);display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:14px}
+  .info-list{list-style:none;margin-top:6px}
+  .info-list li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--muted)}
+  .info-list b{color:#fff;display:inline-block;min-width:118px}
+
+  /* Journey / Episodes */
+  .episode{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:26px 10px;border-bottom:1px solid rgba(255,255,255,.1);transition:.25s;border-radius:10px}
+  .episode:hover{background:rgba(255,255,255,.035)}
+  .ep-num{font-size:52px;font-weight:300;color:var(--muted);text-align:center;line-height:1.1}
+  .ep-num small{display:block;font-size:11px;letter-spacing:2px;color:var(--red);font-weight:700}
+  .episode h3{font-size:21px}
+  .episode .where{color:var(--gold);font-weight:700;font-size:15px}
+  .episode .when{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .episode ul{margin-left:20px;color:#d8d8e2}
+  .episode li{margin-bottom:5px}
+  .season-label{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:2px;font-size:12px;padding:5px 14px;border-radius:4px;margin:34px 0 6px;text-transform:uppercase}
+
+  /* Projects / Originals */
+  .project-card{min-width:320px;max-width:320px;background:var(--card);border-radius:var(--radius);overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.06);transition:.3s;text-align:left;color:var(--text);padding:0}
+  .project-card:hover{transform:scale(1.045) translateY(-4px);box-shadow:var(--shadow)}
+  .project-thumb{height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative}
+  .project-thumb .orig{position:absolute;top:14px;left:16px;font-size:11px;letter-spacing:3px;font-weight:800}
+  .project-thumb .orig b{color:var(--red);font-size:16px;letter-spacing:0}
+  .project-thumb h3{font-size:27px;font-weight:900;line-height:1.15;text-transform:uppercase}
+  .project-body{padding:18px}
+  .project-body p{color:var(--muted);font-size:14px;min-height:66px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tags span{font-size:12px;border:1px solid #4a4a5a;color:#d8d8e2;padding:3px 10px;border-radius:20px}
+  .more-info{color:var(--green);font-weight:700;font-size:14px;margin-top:14px;display:block}
+
+  /* Top picks */
+  .top-row{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 22px;align-items:flex-end}
+  .top-item{display:flex;align-items:flex-end;min-width:230px;scroll-snap-align:start}
+  .top-num{font-size:150px;font-weight:900;line-height:.78;color:transparent;-webkit-text-stroke:4px #595968;margin-right:-16px;z-index:0;transition:.3s}
+  .top-item:hover .top-num{-webkit-text-stroke-color:var(--red)}
+  .top-card{position:relative;z-index:1;flex:1;height:190px;border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:19px;line-height:1.25;box-shadow:var(--shadow)}
+  .top-card small{font-weight:400;color:rgba(255,255,255,.82);font-size:13px;margin-top:5px}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
+  .skill-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:26px;transition:.3s}
+  .skill-card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:var(--shadow)}
+  .skill-icon{font-size:36px;margin-bottom:10px}
+  .skill-card h3{font-size:20px;margin-bottom:8px}
+  .skill-card p{color:var(--muted);font-size:14px;min-height:63px}
+  .skill-bar{height:7px;background:#33333f;border-radius:10px;margin-top:16px;overflow:hidden}
+  .skill-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:10px;transition:width 1.2s ease}
+  .skill-pct{color:var(--muted);font-size:12px;margin-top:7px;text-align:right}
+
+  /* Certifications */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
+  .cert-card{border-radius:var(--radius);padding:28px;min-height:205px;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s;border:1px solid rgba(255,255,255,.08)}
+  .cert-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow)}
+  .cert-card .award{font-size:34px;margin-bottom:auto}
+  .cert-card h3{font-size:20px;line-height:1.3}
+  .cert-card p{color:rgba(255,255,255,.85);font-size:14px;margin-top:6px}
+  .strengths{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .strengths span{background:rgba(245,197,24,.13);border:1px solid rgba(245,197,24,.5);color:#ffe27a;padding:9px 18px;border-radius:24px;font-weight:700;font-size:14px}
+
+  /* Resume */
+  .resume-sheet{background:#f7f7f9;color:#17171f;border-radius:8px;padding:42px;max-width:880px;margin:0 auto;box-shadow:var(--shadow)}
+  .resume-sheet h3{font-size:32px;text-transform:uppercase;line-height:1.1}
+  .resume-sheet .r-role{color:var(--red);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:14px;margin:5px 0 14px}
+  .resume-sheet h4{margin:24px 0 8px;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #17171f;padding-bottom:5px}
+  .resume-sheet p,.resume-sheet li{color:#33333f}
+  .resume-sheet ul{margin-left:20px}
+  .resume-actions{text-align:center;margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* Contact */
+  .contact-wrap{text-align:center;padding:90px 4%}
+  .tbc{font-size:clamp(38px,8vw,76px);font-weight:900;letter-spacing:3px;text-transform:uppercase}
+  .tbc span{color:var(--red)}
+  .contact-wrap>p{color:var(--muted);max-width:620px;margin:16px auto 34px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:980px;margin:0 auto;text-align:left}
+  .contact-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:30px}
+  .contact-card h3{margin-bottom:16px;font-size:22px}
+  .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .socials a{border:1px solid #555;padding:9px 18px;border-radius:24px;font-size:14px;font-weight:700;transition:.25s}
+  .socials a:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+  form label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  form input,form textarea{width:100%;background:#101018;border:1px solid #3c3c4c;border-radius:8px;color:#fff;padding:13px 15px;font-family:inherit;font-size:15px}
+  form input:focus,form textarea:focus{outline:none;border-color:var(--red)}
+  form button{margin-top:20px;width:100%;justify-content:center}
+
+  footer{border-top:1px solid rgba(255,255,255,.1);padding:38px 4%;color:#8b8b98;font-size:14px;text-align:center}
+  footer .logo{font-size:22px}
+  #toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,28,.9);color:#fff;font-size:20px;display:none}
+  #toTop:hover{background:var(--red)}
+
+  /* ---------- Modals ---------- */
+  .modal{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:#181822;border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow);animation:fadeUp .35s ease both;position:relative}
+  .modal-hero{height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;border-radius:16px 16px 0 0}
+  .modal-hero h3{font-size:clamp(30px,6vw,48px);font-weight:900;text-transform:uppercase;line-height:1.1}
+  .modal-body{padding:28px 30px 34px}
+  .modal-body p{color:#dcdce6;margin-bottom:14px}
+  .modal-close{position:absolute;top:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:50%;border:none;background:#101018;color:#fff;font-size:19px}
+  .modal-close:hover{background:var(--red)}
+  /* Play Intro slideshow */
+  .intro-box{max-width:860px;background:#000;overflow:hidden}
+  .intro-slide{min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:46px 34px;transition:background .6s}
+  .intro-slide .kicker{letter-spacing:5px;font-size:12px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .intro-slide h3{font-size:clamp(32px,7vw,58px);font-weight:900;line-height:1.12;margin:14px 0;text-transform:uppercase}
+  .intro-slide p{max-width:600px;color:rgba(255,255,255,.92);font-size:17px}
+  .intro-controls{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#101018}
+  .intro-controls button{background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:17px}
+  .intro-controls button:hover{background:var(--red)}
+  .intro-track{flex:1;height:5px;background:#333;border-radius:10px;overflow:hidden}
+  .intro-track i{display:block;height:100%;width:0;background:var(--red)}
+  #introCount{color:var(--muted);font-size:13px;white-space:nowrap}
+
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;text-align:left}
+    .hero-photo{order:-1}
+    .photo-frame{width:min(250px,72vw)}
+    .photo-initial{font-size:92px}
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .nav-links{position:absolute;top:100%;left:0;right:0;background:rgba(11,11,16,.98);flex-direction:column;padding:18px 6%;gap:16px;display:none}
+    .nav-links.open{display:flex}
+    #menuBtn{display:block}
+    #profileBadge{display:none!important}
+    .episode{grid-template-columns:64px 1fr;gap:16px}
+    .ep-num{font-size:38px}
+    .resume-sheet{padding:28px 22px}
+    .profile .avatar{width:104px;height:104px;font-size:44px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    nav,#opening,#profiles,.hero,#continue,#about,#journey,#projects,#top,#skills,#certs,#contact,footer,#toTop,.resume-actions{display:none!important}
+    body{background:#fff}
+    #resume{padding:0}
+    .sec-head{display:none}
+    .resume-sheet{box-shadow:none;max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= OPENING ================= -->
+<div id="opening" role="dialog" aria-label="Opening">
+  <div class="opening-small">A portfolio original</div>
+  <!-- YOUR: yahan apna naam likho -->
+  <div class="opening-logo">VIVEK</div>
+  <div class="opening-series">THE SERIES</div>
+  <p class="opening-tag">Every section is an episode. Every project is an Original.</p>
+  <div>
+    <button class="btn btn-play" onclick="startShow()">&#9654; Play</button>
+    <button class="btn btn-outline" onclick="startShow()">Skip Intro</button>
+  </div>
+</div>
+
+<!-- ================= WHO'S WATCHING ================= -->
+<div id="profiles" role="dialog" aria-label="Choose profile">
+  <h2>Who&rsquo;s watching?</h2>
+  <div class="profile-row">
+    <button class="profile" onclick="chooseProfile('Recruiter','#journey')">
+      <span class="avatar p1">&#128188;</span><span>Recruiter</span><small>Experience first</small>
+    </button>
+    <button class="profile" onclick="chooseProfile('Client','#projects')">
+      <span class="avatar p2">&#128640;</span><span>Client</span><small>Projects first</small>
+    </button>
+    <button class="profile" onclick="chooseProfile('Developer','#skills')">
+      <span class="avatar p3">&#128187;</span><span>Developer</span><small>Skills first</small>
+    </button>
+  </div>
+  <p style="color:#8b8b98;margin-top:34px;font-size:14px">Profile sirf ye decide karta hai ki pehle kaunsi section dikhegi.</p>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar">
+  <a class="logo" href="#home">VIVEK<small>THE SERIES</small></a>
+  <span id="profileBadge"></span>
+  <button id="menuBtn" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">My Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div>
+      <div class="series-label"><b>V</b> &nbsp;Series</div>
+      <!-- VIVEK PAL yahan likho -->
+      <h1>VIVEK <span class="red">PAL</span></h1>
+      <div class="hero-role">Web Developer &bull; Digital Marketer &bull; Operations Professional</div>
+      <div class="hero-meta">
+        <span class="match">98% Match</span>
+        <span>2021 &ndash; Present</span>
+        <span class="tag-box">Portfolio</span>
+        <span>Web Development, Sales, Operations, Digital Marketing</span>
+      </div>
+      <p class="hero-desc">
+        I build responsive, user-friendly websites and bring real-world experience in
+        billing, CRM, client acquisition, sales and operations. From e-commerce and
+        listing portals to interactive web apps &mdash; this is my story, episode by episode.
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-play" onclick="openIntro()">&#9654; Play Intro</button>
+        <a class="btn btn-ghost" href="#projects">&#9432; More Info</a>
+        <a class="btn btn-red" href="#contact">Hire Me</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Web Development</span>
+        <span class="chip">Responsive Design</span>
+        <span class="chip">Digital Marketing</span>
+        <span class="chip">CRM</span>
+        <span class="chip">MS Excel</span>
+        <span class="chip">Billing &amp; Operations</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+       <img src="your-photo.jpg" alt="YOUR FULL NAME">
+        <!-- <div class="photo-initial">V</div>
+        <p>VIVEK PAL<br>GovindPuri, Kalkaji, New Delhi, India</p>
+      </div> -->
+    </div>
+  </div>
+</header>
+
+<!-- ================= CONTINUE WATCHING ================= -->
+<section id="continue" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Pick up where you left off</div>
+    <h2 class="sec-title">Continue Watching</h2>
+  </div>
+  <div class="rail" id="watchRail">
+    <a class="watch-card" href="#about" data-progress="80">
+      <div class="watch-thumb t-red">The Pilot</div>
+      <div class="watch-body"><p>Meri kahani ki shuruaat &mdash; main kaun hoon aur kya karta hoon.</p>
+      <div class="progress"><i style="width:80%"></i></div>
+      <div class="watch-meta"><span>About Me</span><span>Episode 1</span></div></div>
+    </a>
+    <a class="watch-card" href="#journey" data-progress="65">
+      <div class="watch-thumb t-blue">My Journey</div>
+      <div class="watch-body"><p>Freelance web development se sales aur operations tak ka safar.</p>
+      <div class="progress"><i style="width:65%"></i></div>
+      <div class="watch-meta"><span>Experience</span><span>4 Episodes</span></div></div>
+    </a>
+    <a class="watch-card" href="#projects" data-progress="90">
+      <div class="watch-thumb t-purple">Originals</div>
+      <div class="watch-body"><p>Mere banaye hue websites aur web apps &mdash; ek-ek karke dekho.</p>
+      <div class="progress"><i style="width:90%"></i></div>
+      <div class="watch-meta"><span>Projects</span><span>5 Originals</span></div></div>
+    </a>
+    <a class="watch-card" href="#skills" data-progress="55">
+      <div class="watch-thumb t-green">Genres</div>
+      <div class="watch-body"><p>Technical, marketing, sales aur operations skills ek jagah.</p>
+      <div class="progress"><i style="width:55%"></i></div>
+      <div class="watch-meta"><span>Skills</span><span>6 Genres</span></div></div>
+    </a>
+    <a class="watch-card" href="#certs" data-progress="40">
+      <div class="watch-thumb t-gold">Awards</div>
+      <div class="watch-body"><p>Certifications, diploma aur meri strengths.</p>
+      <div class="progress"><i style="width:40%"></i></div>
+      <div class="watch-meta"><span>Certifications</span><span>3 Awards</span></div></div>
+    </a>
+    <a class="watch-card" href="#contact" data-progress="20">
+      <div class="watch-thumb t-pink">Finale</div>
+      <div class="watch-body"><p>To be continued&hellip; agla episode tumhare saath?</p>
+      <div class="progress"><i style="width:20%"></i></div>
+      <div class="watch-meta"><span>Contact</span><span>Final Episode</span></div></div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Episode 1</div>
+    <h2 class="sec-title">The Pilot &mdash; About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <p>
+        I am a <b>Freelance Web Developer</b> with a 2-year diploma in Web Development
+        and Digital Marketing, and hands-on professional experience across
+        <b>sales, operations, billing and customer relationship management</b>.
+      </p>
+      <p>
+        I have designed and developed multiple websites &mdash; including an educational
+        web page, a car comparison platform, an interactive IQ test app, a bakery
+        e-commerce website and a rental listing portal &mdash; with responsive designs,
+        user-friendly interfaces and optimised performance.
+      </p>
+      <p>
+        Alongside development, I have managed B2B sales and lead generation, handled
+        billing and inventory on ERP software, coordinated operations, and maintained
+        strong client relationships. I am eager to contribute to organisational growth
+        while enhancing my professional skills and gaining valuable experience.
+      </p>
+      <ul class="info-list">
+        <!-- YOUR personal info yahan bharo -->
+        <li><b>Name</b> VIVEK PAL</li>
+        <li><b>Location</b> GovindPuri, Kalkaji, New Delhi, India</li>
+        <li><b>Email</b> Vivek.techacess@gmail.com</li>
+        <li><b>Phone</b> +91-8368634513</li>
+        <li><b>Languages</b> Hindi, English</li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>Websites &amp; Web Apps Built</span></div>
+      <div class="stat"><b>4</b><span>Professional Roles</span></div>
+      <div class="stat"><b>2 Yr</b><span>Diploma in Web Dev &amp; Digital Marketing</span></div>
+      <div class="stat"><b>3</b><span>Certifications &amp; Qualifications</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Seasons &amp; Episodes</div>
+    <h2 class="sec-title">My Journey</h2>
+    <p class="sec-sub">Har role ek episode hai &mdash; web development, sales, operations aur education.</p>
+  </div>
+
+  <span class="season-label">Season 1 &mdash; Work Experience</span>
+
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>1</div>
+    <div>
+      <h3>Freelance Web Developer</h3>
+      <div class="where">Self-Employed</div>
+      <div class="when">Designed &amp; developed multiple websites</div>
+      <ul>
+        <li><b>Oxford University Web Page</b> &mdash; informative, structured web page for an educational institution.</li>
+        <li><b>Car Comparison Website</b> &mdash; platform to compare car features, specifications and prices.</li>
+        <li><b>IQ Test Website</b> &mdash; interactive web app for assessing IQ levels.</li>
+        <li><b>Bakery Shop Website</b> &mdash; e-commerce platform for online bakery orders.</li>
+        <li><b>To-Let Portal</b> &mdash; listing website for rental properties.</li>
+        <li>Implemented responsive designs, user-friendly interfaces and optimised performance for better engagement.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>2</div>
+    <div>
+      <h3>Sales &amp; Operations Executive</h3>
+      <div class="where">Shree Keshav Pharma</div>
+      <div class="when">March 01, 2025 &ndash; September 30, 2026</div>
+      <ul>
+        <li><b>Software Proficiency:</b> managed daily pharmaceutical inventory, billing and accounting using Marg ERP software.</li>
+        <li><b>Client Acquisition &amp; Sales:</b> handled B2B sales and lead generation through IndiaMART, onboarding new clients and expanding market reach.</li>
+        <li><b>CRM:</b> maintained consistent communication with existing clients, regular feedback and updates for high satisfaction and retention.</li>
+        <li><b>Negotiation &amp; Closure:</b> managed end-to-end client interactions, from initial IndiaMART inquiries to final sales closure.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>3</div>
+    <div>
+      <h3>Operations &amp; Billing Executive</h3>
+      <div class="where">Lachi Tour India Pvt. Ltd.</div>
+      <div class="when">Billing, guest communication &amp; daily operations</div>
+      <ul>
+        <li><b>Billing &amp; Invoice Management:</b> prepared daily bills and invoices with accurate billing records.</li>
+        <li><b>Guest Communication:</b> handled guest calls, queries and booking confirmations professionally.</li>
+        <li><b>Driver Coordination:</b> coordinated with chauffeurs on pickup locations, trip schedules and guest details.</li>
+        <li><b>Email &amp; Data Management:</b> managed travel emails, booking details, operational data and reports using Microsoft Excel.</li>
+        <li><b>Operations Support:</b> coordinated with guests, drivers and internal teams for smooth daily operations.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>4</div>
+    <div>
+      <h3>Telecalling Sales Intern</h3>
+      <div class="where">Dreamvazaar.com</div>
+      <div class="when">3-month internship</div>
+      <ul>
+        <li>Completed a 3-month internship in telecalling sales, gaining valuable experience in customer engagement, communication and sales strategies.</li>
+      </ul>
+    </div>
+  </article>
+
+  <span class="season-label">Season 2 &mdash; Education</span>
+
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>1</div>
+    <div>
+      <h3>Bachelor of Arts (Pursuing)</h3>
+      <div class="where">Indira Gandhi National Open University (IGNOU)</div>
+      <div class="when">Currently pursuing</div>
+    </div>
+  </article>
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>2</div>
+    <div>
+      <h3>Diploma in Web Development &amp; Digital Marketing</h3>
+      <div class="where">Tech Access Pvt. Ltd., Okhla Industrial Area, Phase 2, Delhi</div>
+      <div class="when">2-year diploma</div>
+    </div>
+  </article>
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>3</div>
+    <div>
+      <h3>Senior Secondary (12th) &mdash; CBSE Board</h3>
+      <div class="where">CBSE</div>
+      <div class="when">Passed in 2023, with Skill Course 803 &ndash; Web Application (NSQF Level-4)</div>
+    </div>
+  </article>
+  <article class="episode">
+    <div class="ep-num"><small>EP</small>4</div>
+    <div>
+      <h3>Secondary (10th) &mdash; CBSE Board</h3>
+      <div class="where">CBSE</div>
+      <div class="when">Passed in 2021</div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Vivek Originals</div>
+    <h2 class="sec-title">My Projects</h2>
+    <p class="sec-sub">Kisi bhi project card par click karo, poori detail khul jayegi. Side scroll karke saare Originals dekho.</p>
+  </div>
+  <div class="rail">
+    <button class="project-card" onclick="openProject(this)"
+      data-title="Oxford University Web Page" data-theme="t-blue"
+      data-desc="An informative and structured web page designed for an educational institution, with clear sections, readable layout and a professional academic look."
+      data-points="Structured, informative layout|Responsive design for all devices|Clean, professional UI">
+      <div class="project-thumb t-blue"><span class="orig"><b>V</b> ORIGINAL</span><h3>Oxford University Web Page</h3></div>
+      <div class="project-body"><p>Informative and structured web page for an educational institution.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>Responsive</span></div>
+      <span class="more-info">&#9654; More Info</span></div>
+    </button>
+
+    <button class="project-card" onclick="openProject(this)"
+      data-title="Car Comparison Website" data-theme="t-red"
+      data-desc="A platform where users can compare car features, specifications and prices side by side to make a better buying decision."
+      data-points="Side-by-side car comparison|Features, specifications and prices|User-friendly interface">
+      <div class="project-thumb t-red"><span class="orig"><b>V</b> ORIGINAL</span><h3>Car Comparison Website</h3></div>
+      <div class="project-body"><p>Platform to compare car features, specifications and prices.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <span class="more-info">&#9654; More Info</span></div>
+    </button>
+
+    <button class="project-card" onclick="openProject(this)"
+      data-title="IQ Test Website" data-theme="t-purple"
+      data-desc="An interactive web app for assessing IQ levels through a series of questions, with instant interaction and a result at the end."
+      data-points="Interactive question flow|Instant user feedback|Engaging, game-like experience">
+      <div class="project-thumb t-purple"><span class="orig"><b>V</b> ORIGINAL</span><h3>IQ Test Website</h3></div>
+      <div class="project-body"><p>Interactive web app for assessing IQ levels.</p>
+      <div class="tags"><span>JavaScript</span><span>Interactive</span><span>Web App</span></div>
+      <span class="more-info">&#9654; More Info</span></div>
+    </button>
+
+    <button class="project-card" onclick="openProject(this)"
+      data-title="Bakery Shop Website" data-theme="t-gold"
+      data-desc="An e-commerce platform for online bakery orders, presenting products attractively and making ordering simple for customers."
+      data-points="E-commerce product showcase|Online ordering flow|Attractive, appetising design">
+      <div class="project-thumb t-gold"><span class="orig"><b>V</b> ORIGINAL</span><h3>Bakery Shop Website</h3></div>
+      <div class="project-body"><p>E-commerce platform for online bakery orders.</p>
+      <div class="tags"><span>E-Commerce</span><span>HTML</span><span>CSS</span></div>
+      <span class="more-info">&#9654; More Info</span></div>
+    </button>
+
+    <button class="project-card" onclick="openProject(this)"
+      data-title="To-Let Portal" data-theme="t-green"
+      data-desc="A listing website for rental properties where users can browse available properties and find a home that fits their needs."
+      data-points="Rental property listings|Easy browsing experience|Responsive listing cards">
+      <div class="project-thumb t-green"><span class="orig"><b>V</b> ORIGINAL</span><h3>To-Let Portal</h3></div>
+      <div class="project-body"><p>Listing website for rental properties.</p>
+      <div class="tags"><span>Listings</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <span class="more-info">&#9654; More Info</span></div>
+    </button>
+  </div>
+</section>
+
+<!-- ================= TOP PICKS ================= -->
+<section id="top" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Trending Now</div>
+    <h2 class="sec-title">Top 5 Picks For You</h2>
+  </div>
+  <div class="top-row">
+    <div class="top-item"><div class="top-num">1</div><div class="top-card t-red">Web Development<small>Responsive websites &amp; web apps</small></div></div>
+    <div class="top-item"><div class="top-num">2</div><div class="top-card t-blue">Client Acquisition<small>B2B sales &amp; lead generation</small></div></div>
+    <div class="top-item"><div class="top-num">3</div><div class="top-card t-purple">Digital Marketing<small>SEO, SEM &amp; SMO basics</small></div></div>
+    <div class="top-item"><div class="top-num">4</div><div class="top-card t-green">CRM &amp; Retention<small>Happy, long-term clients</small></div></div>
+    <div class="top-item"><div class="top-num">5</div><div class="top-card t-gold">Billing &amp; Operations<small>ERP, Excel &amp; daily operations</small></div></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Browse by Genre</div>
+    <h2 class="sec-title">My Skills</h2>
+    <p class="sec-sub">Percentage sirf ek visual guide hai &mdash; apne hisaab se badal sakte ho.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">&#128187;</div><h3>Web Development</h3>
+      <p>Responsive websites, user-friendly interfaces and optimised performance. 2-year diploma in Web Development.</p>
+      <div class="skill-bar"><i data-w="85"></i></div><div class="skill-pct">85%</div></div>
+    <div class="skill-card"><div class="skill-icon">&#128200;</div><h3>Digital Marketing</h3>
+      <p>SEO (on-page &amp; off-page), SEM (Google Ads fundamentals) and SMO (Social Media Optimization basics).</p>
+      <div class="skill-bar"><i data-w="70"></i></div><div class="skill-pct">70%</div></div>
+    <div class="skill-card"><div class="skill-icon">&#129309;</div><h3>Sales &amp; Negotiation</h3>
+      <p>Client acquisition, lead generation, B2B sales through IndiaMART, negotiation and end-to-end closure.</p>
+      <div class="skill-bar"><i data-w="85"></i></div><div class="skill-pct">85%</div></div>
+    <div class="skill-card"><div class="skill-icon">&#10084;&#65039;</div><h3>CRM &amp; Client Retention</h3>
+      <p>Consistent client communication, regular feedback and updates for high satisfaction and long-term retention.</p>
+      <div class="skill-bar"><i data-w="88"></i></div><div class="skill-pct">88%</div></div>
+    <div class="skill-card"><div class="skill-icon">&#129534;</div><h3>Billing &amp; Operations</h3>
+      <p>Inventory, billing and accounting on Marg ERP; invoice management and smooth daily operations.</p>
+      <div class="skill-bar"><i data-w="86"></i></div><div class="skill-pct">86%</div></div>
+    <div class="skill-card"><div class="skill-icon">&#128202;</div><h3>MS Office &amp; Computer Skills</h3>
+      <p>Microsoft Office Suite (Word, Excel, PowerPoint), file management, internet browsing and email communication.</p>
+      <div class="skill-bar"><i data-w="90"></i></div><div class="skill-pct">90%</div></div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section id="certs" class="reveal">
+  <div class="sec-head">
+    <div class="sec-kicker">Award Posters</div>
+    <h2 class="sec-title">Certifications &amp; Strengths</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card t-blue"><div class="award">&#127942;</div>
+      <h3>Web Application (NSQF Level-4)</h3>
+      <p>Senior School Certificate Examination, Skill Course 803 &mdash; conducted by CBSE (2022&ndash;2023).</p></div>
+    <div class="cert-card t-red"><div class="award">&#127891;</div>
+      <h3>Diploma in Web Development &amp; Digital Marketing</h3>
+      <p>2-year diploma from Tech Access Pvt. Ltd., Okhla Industrial Area, Phase 2, Delhi.</p></div>
+    <div class="cert-card t-purple"><div class="award">&#128225;</div>
+      <h3>Engineer &ndash; 5G Networks</h3>
+      <p>Successfully cleared the assessment in the job role qualification project &ndash; Engineer 5G Networks.</p></div>
+  </div>
+  <div class="strengths">
+    <span>&#11088; Adaptability</span>
+    <span>&#11088; Team Player</span>
+    <span>&#11088; Time Management</span>
+  </div>
+</section>
+
+<!-- ================= RESUME ================= -->
+<section id="resume" class="reveal">
+  <div class="sec-head" style="text-align:center">
+    <div class="sec-kicker">The Official Sheet</div>
+    <h2 class="sec-title">My Resume</h2>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Print / Save as PDF button se sirf resume print hoga, poori website nahi.</p>
+  </div>
+  <div class="resume-sheet">
+    <!-- YOUR personal info yahan bhi bharo -->
+    <h3>VIVEK PAL</h3>
+    <div class="r-role">Web Developer | Digital Marketer | Sales &amp; Operations</div>
+    <p>GovindPuri, Kalkaji, New Delhi, India &bull; +91-8368634513 &bull; Vivek.techacess@gmail.com</p>
+
+    <h4>Summary</h4>
+    <p>Freelance Web Developer with experience in management, billing, customer relationship
+       management, MS Excel, web development and digital marketing. Eager to contribute to
+       organisational growth while enhancing professional skills and gaining valuable experience.</p>
+
+    <h4>Work Experience</h4>
+    <ul>
+      <li><b>Freelance Web Developer (Self-Employed)</b> &mdash; Oxford University Web Page, Car Comparison Website, IQ Test Website, Bakery Shop Website, To-Let Portal.</li>
+      <li><b>Sales &amp; Operations Executive, Shree Keshav Pharma</b> (Mar 2025 &ndash; Sep 2026) &mdash; Marg ERP billing &amp; inventory, B2B sales via IndiaMART, CRM, negotiation &amp; closure.</li>
+      <li><b>Operations &amp; Billing Executive, Lachi Tour India Pvt. Ltd.</b> &mdash; billing &amp; invoices, guest communication, driver coordination, Excel data management.</li>
+      <li><b>Telecalling Sales Intern, Dreamvazaar.com</b> &mdash; 3-month internship in customer engagement, communication and sales strategies.</li>
+    </ul>
+
+    <h4>Education</h4>
+    <ul>
+      <li>Pursuing Bachelor of Arts &mdash; IGNOU</li>
+      <li>12th, CBSE Board &mdash; 2023</li>
+      <li>10th, CBSE Board &mdash; 2021</li>
+    </ul>
+
+    <h4>Technical Skills</h4>
+    <ul>
+      <li>Web Development &amp; Digital Marketing (SEO, SEM, SMO basics) &mdash; 2-year diploma, Tech Access Pvt. Ltd., Delhi</li>
+      <li>Microsoft Office Suite (Word, Excel, PowerPoint), email communication, internet browsing</li>
+      <li>Core skills: Client Acquisition, Lead Generation, CRM, Sales &amp; Negotiation, Client Retention</li>
+    </ul>
+
+    <h4>Certifications</h4>
+    <ul>
+      <li>Skill Course 803 &ndash; Web Application (NSQF Level-4), CBSE (2022&ndash;2023)</li>
+      <li>Diploma in Web Development and Digital Marketing</li>
+      <li>Cleared assessment &ndash; Engineer 5G Networks job role qualification project</li>
+    </ul>
+
+    <h4>Strengths</h4>
+    <p>Adaptability &bull; Team Player &bull; Time Management</p>
+  </div>
+  <div class="resume-actions">
+    <button class="btn btn-red" onclick="window.print()">&#128424; Print / Save Resume as PDF</button>
+    <a class="btn btn-ghost" href="#contact">Contact Me</a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-wrap reveal">
+  <div class="sec-kicker">Season Finale</div>
+  <div class="tbc">To Be <span>Continued&hellip;</span></div>
+  <p>Agla episode tumhare project ke saath ho sakta hai. Website, digital marketing,
+     ya koi opportunity &mdash; bas message kar do.</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Get in Touch</h3>
+      <ul class="info-list">
+        <!-- YOUR contact details yahan bharo, aur neeche links me # ki jagah apne asli links lagao -->
+        <li><b>Email</b> Vivek.techacess@gmail.com</li>
+        <li><b>Phone</b> +91-8368634513</li>
+        <li><b>WhatsApp</b> +91-8368634513</li>
+        <li><b>Location</b> GovindPuri, Kalkaji, New Delhi, India</li>
+      </ul>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/vivek-pal-dm?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/so_kind_vivek?lqvp=OXZlOHJ1eWQyaTht" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/918368634513?s=t" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Send a Message</h3>
+      <form id="contactForm">
+        <label for="cname">Your Name</label>
+        <input id="cname" type="text" placeholder="Visitor ka naam" required>
+        <label for="cemail">Your Email</label>
+        <input id="cemail" type="email" placeholder="visitor@email.com" required>
+        <label for="cmsg">Message</label>
+        <textarea id="cmsg" rows="4" placeholder="Apna message likho..." required></textarea>
+        <button class="btn btn-red" type="submit">&#9654; Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">VIVEK<small>THE SERIES</small></div>
+  <p style="margin-top:12px">&copy; <span id="year"></span> VIVEK PAL. All rights reserved.</p>
+  <p>Ye ek personal portfolio hai jiska look streaming platforms se inspired hai.
+     Ye Netflix ya kisi bhi streaming service se affiliated nahi hai.</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<!-- ================= PROJECT MODAL ================= -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('projectModal')" aria-label="Close">&#10005;</button>
+    <div class="modal-hero t-red" id="modalHero">
+      <div class="series-label"><b>V</b> &nbsp;Original</div>
+      <h3 id="modalTitle">Project</h3>
+    </div>
+    <div class="modal-body">
+      <div class="hero-meta"><span class="match">97% Match</span><span class="tag-box">Project</span><span>Web Development</span></div>
+      <p id="modalDesc"></p>
+      <ul id="modalPoints" style="margin-left:20px;color:#dcdce6"></ul>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+        <!-- YOUR project ka live / GitHub link ho to # ki jagah lagao -->
+        <a class="btn btn-play" href="#" target="_blank" rel="noopener">&#9654; Live Demo</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">GitHub Code</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PLAY INTRO MODAL ================= -->
+<div class="modal" id="introModal" role="dialog" aria-modal="true">
+  <div class="modal-box intro-box">
+    <button class="modal-close" onclick="closeIntro()" aria-label="Close">&#10005;</button>
+    <div class="intro-slide t-red" id="introSlide">
+      <div class="kicker" id="introKicker">Highlight Reel</div>
+      <h3 id="introTitle">Welcome</h3>
+      <p id="introText"></p>
+    </div>
+    <div class="intro-controls">
+      <button onclick="introStep(-1)" aria-label="Previous">&#9664;</button>
+      <button id="introPlayBtn" onclick="toggleIntroPlay()" aria-label="Pause">&#10074;&#10074;</button>
+      <button onclick="introStep(1)" aria-label="Next">&#9654;</button>
+      <div class="intro-track"><i id="introBar"></i></div>
+      <span id="introCount">1 / 5</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= Opening + Profiles ================= */
+var openingDone = false;
+function startShow(){
+  if(openingDone) return;
+  openingDone = true;
+  document.getElementById('opening').classList.add('hide');
+  document.getElementById('profiles').classList.add('show');
+}
+setTimeout(startShow, 6000); /* 6 second baad apne aap aage badhega */
+
+function chooseProfile(name, target){
+  document.getElementById('profiles').classList.remove('show');
+  var badge = document.getElementById('profileBadge');
+  badge.textContent = name + ' Profile';
+  badge.style.display = 'inline-block';
+  setTimeout(function(){
+    var el = document.querySelector(target);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }, 350);
+}
+
+/* ================= Navbar hide/show on scroll ================= */
+var lastY = 0, nav = document.getElementById('navbar'), toTop = document.getElementById('toTop');
+window.addEventListener('scroll', function(){
+  var y = window.scrollY;
+  nav.classList.toggle('solid', y > 40);
+  if(y > 500 && y > lastY) nav.classList.add('hidden-nav');
+  else nav.classList.remove('hidden-nav');
+  lastY = y;
+  toTop.style.display = y > 700 ? 'block' : 'none';
+});
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ================= Reveal on scroll + skill bars ================= */
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skill-bar i').forEach(function(bar){
+        bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+/* ================= Continue Watching progress ================= */
+document.querySelectorAll('.watch-card').forEach(function(card){
+  card.addEventListener('click', function(){
+    var bar = card.querySelector('.progress i');
+    if(bar) bar.style.width = '100%';
+  });
+});
+
+/* ================= Project modal ================= */
+function openProject(card){
+  document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
+  document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
+  var hero = document.getElementById('modalHero');
+  hero.className = 'modal-hero ' + card.getAttribute('data-theme');
+  var list = document.getElementById('modalPoints');
+  list.innerHTML = '';
+  card.getAttribute('data-points').split('|').forEach(function(point){
+    var li = document.createElement('li');
+    li.textContent = point;
+    list.appendChild(li);
+  });
+  document.getElementById('projectModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal').forEach(function(m){
+  m.addEventListener('click', function(e){
+    if(e.target === m){ m.classList.remove('open'); document.body.style.overflow=''; stopIntroTimer(); }
+  });
+});
+
+/* ================= Play Intro slideshow ================= */
+/* YOUR: intro slides ka text yahan badal sakte ho */
+var introSlides = [
+  {kicker:'Vivek Original', title:'VIVEK PAL', theme:'t-red',
+   text:'Web Developer, Digital Marketer and Operations Professional. Welcome to my series.'},
+  {kicker:'Season 1', title:'5+ Websites Built', theme:'t-blue',
+   text:'Education page, car comparison, IQ test app, bakery e-commerce and a To-Let rental portal.'},
+  {kicker:'Season 2', title:'Sales & Operations', theme:'t-purple',
+   text:'B2B sales, lead generation, CRM, billing on Marg ERP and daily operations management.'},
+  {kicker:'Season 3', title:'Digital Marketing', theme:'t-green',
+   text:'SEO, SEM and SMO fundamentals with a 2-year diploma in Web Development and Digital Marketing.'},
+  {kicker:'Finale', title:'To Be Continued...', theme:'t-gold',
+   text:'Agla episode tumhare saath. Scroll karo, projects dekho, aur contact karo.'}
+];
+var introIndex = 0, introTimer = null, introPlaying = false;
+
+function renderIntro(){
+  var s = introSlides[introIndex];
+  var slide = document.getElementById('introSlide');
+  slide.className = 'intro-slide ' + s.theme;
+  document.getElementById('introKicker').textContent = s.kicker;
+  document.getElementById('introTitle').textContent = s.title;
+  document.getElementById('introText').textContent = s.text;
+  document.getElementById('introCount').textContent = (introIndex+1) + ' / ' + introSlides.length;
+  document.getElementById('introBar').style.width = ((introIndex+1)/introSlides.length*100) + '%';
+}
+function openIntro(){
+  introIndex = 0;
+  renderIntro();
+  document.getElementById('introModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  startIntroTimer();
+}
+function startIntroTimer(){
+  stopIntroTimer();
+  introPlaying = true;
+  document.getElementById('introPlayBtn').innerHTML = '&#10074;&#10074;';
+  introTimer = setInterval(function(){ introStep(1, true); }, 3400);
+}
+function stopIntroTimer(){
+  if(introTimer) clearInterval(introTimer);
+  introTimer = null;
+  introPlaying = false;
+  var btn = document.getElementById('introPlayBtn');
+  if(btn) btn.innerHTML = '&#9654;';
+}
+function toggleIntroPlay(){
+  if(introPlaying) stopIntroTimer(); else startIntroTimer();
+}
+function introStep(dir, auto){
+  introIndex += dir;
+  if(introIndex >= introSlides.length){
+    if(auto){ closeIntro(); return; }
+    introIndex = 0;
+  }
+  if(introIndex < 0) introIndex = introSlides.length - 1;
+  renderIntro();
+  if(!auto && introPlaying) startIntroTimer();
+}
+function closeIntro(){
+  stopIntroTimer();
+  closeModal('introModal');
+}
+
+/* Keyboard shortcuts: Esc = band karo, arrows = intro slides, space = pause/play */
+document.addEventListener('keydown', function(e){
+  if(!openingDone && (e.key === 'Enter' || e.key === 'Escape')){ startShow(); return; }
+  if(e.key === 'Escape'){ closeIntro(); closeModal('projectModal'); }
+  if(document.getElementById('introModal').classList.contains('open')){
+    if(e.key === 'ArrowRight') introStep(1);
+    if(e.key === 'ArrowLeft') introStep(-1);
+    if(e.key === ' '){ e.preventDefault(); toggleIntroPlay(); }
+  }
+});
+
+/* ================= Contact form (mailto) ================= */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('cname').value;
+  var email = document.getElementById('cemail').value;
+  var msg = document.getElementById('cmsg').value;
+  /* YOUR email yahan bhi badal dena */
+  var to = 'Vivek.techacess@gmail.com';
+  var subject = encodeURIComponent('Portfolio message from ' + name);
+  var body = encodeURIComponent(msg + '\n\nFrom: ' + name + ' (' + email + ')');
+  window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+});
+
+/* ================= Hero particles ================= */
+(function(){
+  var canvas = document.getElementById('particles');
+  var ctx = canvas.getContext('2d');
+  var dots = [], W, H;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  function makeDots(){
+    dots = [];
+    var count = Math.min(90, Math.floor(W / 14));
+    for(var i=0;i<count;i++){
+      dots.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:Math.random()*2.2+.6,
+        vx:(Math.random()-.5)*.35, vy:-(Math.random()*.55+.15),
+        red:Math.random() < .35
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(function(d){
+      ctx.beginPath();
+      ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle = d.red ? 'rgba(229,9,20,.75)' : 'rgba(255,255,255,.55)';
+      ctx.fill();
+      d.x += d.vx; d.y += d.vy;
+      if(d.y < -6){ d.y = H+6; d.x = Math.random()*W; }
+      if(d.x < -6) d.x = W+6;
+      if(d.x > W+6) d.x = -6;
+    });
+    if(!reduced) requestAnimationFrame(draw);
+  }
+  resize(); makeDots(); draw();
+  window.addEventListener('resize', function(){ resize(); makeDots(); if(reduced) draw(); });
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
